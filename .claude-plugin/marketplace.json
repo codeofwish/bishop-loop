@@ -1,0 +1,7 @@
+{
+  "name": "bishop-loop",
+  "owner": { "name": "BishopLogic", "url": "https://bishoplogic.com" },
+  "plugins": [
+    { "name": "bishop-loop", "source": "./", "description": "Secure, self-checking agent loops with a signed record." }
+  ]
+}

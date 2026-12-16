@@ -1,0 +1,10 @@
+{
+  "name": "bishop-loop",
+  "version": "0.1.0",
+  "description": "Run any task as a secure, self-checking loop: checks decide when it is done, untrusted content can't steer it, secrets stay out of prompts, and every step lands in a signed, tamper-evident record.",
+  "author": { "name": "BishopLogic", "url": "https://bishoplogic.com" },
+  "homepage": "https://bishoplogic.com",
+  "license": "MIT",
+  "keywords": ["agent", "loop", "verification", "security", "prompt-injection", "audit", "ed25519", "agent-skills", "codex", "bishoplogic"],
+  "repository": "https://github.com/codeofwish/bishop-loop"
+}

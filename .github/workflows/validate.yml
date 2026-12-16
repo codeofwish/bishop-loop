@@ -1,0 +1,25 @@
+name: Validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+      - name: JSON files parse
+        run: python3 -c "import json; [json.load(open(f)) for f in ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']]"
+      - name: Both skill copies match
+        run: diff -r skills/bishop-loop .agents/skills/bishop-loop
+      - name: SKILL.md has name and description
+        run: |
+          head -5 skills/bishop-loop/SKILL.md | grep -q '^name: bishop-loop$'
+          head -5 skills/bishop-loop/SKILL.md | grep -q '^description: '
+      - name: Every command has a description
+        run: for f in commands/*.md; do grep -q '^description: ' "$f" || { echo "missing description: $f"; exit 1; }; done
+      - name: Run log tests (RFC 8032 vectors, tamper detection)
+        run: python3 tests/test_runlog.py

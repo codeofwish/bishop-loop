@@ -1,0 +1,17 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the skill for the Claude app
+        run: cd skills && zip -r ../bishop-loop.zip bishop-loop
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: bishop-loop.zip
+          generate_release_notes: true
