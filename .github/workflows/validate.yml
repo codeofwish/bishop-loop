@@ -5,7 +5,7 @@ on:
   pull_request:
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,6 +20,9 @@ jobs:
           head -5 skills/bishop-loop/SKILL.md | grep -q '^name: bishop-loop$'
           head -5 skills/bishop-loop/SKILL.md | grep -q '^description: '
       - name: Every command has a description
-        run: for f in commands/*.md; do grep -q '^description: ' "$f" || { echo "missing description: $f"; exit 1; }; done
+        run: |
+          for f in commands/*.md; do
+            grep -q '^description: ' "$f" || { echo "missing description in $f"; exit 1; }
+          done
       - name: Run log tests (RFC 8032 vectors, tamper detection)
         run: python3 tests/test_runlog.py
