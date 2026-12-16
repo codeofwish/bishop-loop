@@ -1,11 +1,28 @@
-# Bishop Loop
+<p align="center"><img src="assets/banner.svg" alt="Bishop Loop: loop until the checks pass, and sign every step" width="100%"></p>
 
-**Give your agent a goal and a way to check it. It keeps working until the checks pass, and leaves a signed record of every step.**
+<p align="center">
+<b>Give your agent a goal and a way to check it. It keeps working until the checks pass, and leaves a signed record of every step.</b><br>
+A skill and plugin for Claude Code, the Claude app, Codex and other agents that follow the <a href="https://agentskills.io">Agent Skills</a> standard.
+</p>
 
-A skill and plugin for Claude Code, the Claude app, Codex and other agents that follow the [Agent Skills](https://agentskills.io) standard. From the makers of [BishopLogic](https://bishoplogic.com).
+<p align="center">
+<a href="https://github.com/codeofwish/bishop-loop/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/codeofwish/bishop-loop?style=flat&color=2E5E4E"></a>
+<a href="https://github.com/codeofwish/bishop-loop/releases"><img alt="Release" src="https://img.shields.io/github/v/release/codeofwish/bishop-loop?color=1D1B16"></a>
+<a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2E5E4E"></a>
+<a href="https://agentskills.io"><img alt="Agent Skills standard" src="https://img.shields.io/badge/Agent%20Skills-standard-A8471F"></a>
+<a href="https://github.com/codeofwish/bishop-loop/actions/workflows/validate.yml"><img alt="Validate" src="https://github.com/codeofwish/bishop-loop/actions/workflows/validate.yml/badge.svg"></a>
+</p>
 
-[![MIT licence](https://img.shields.io/badge/licence-MIT-2E5E4E)](LICENSE)
-[![Validate](https://github.com/codeofwish/bishop-loop/actions/workflows/validate.yml/badge.svg)](https://github.com/codeofwish/bishop-loop/actions/workflows/validate.yml)
+<p align="center">
+<a href="#install">Install</a> ·
+<a href="#how-it-works">How it works</a> ·
+<a href="#commands">Commands</a> ·
+<a href="#the-signed-record">Signed record</a> ·
+<a href="#faq">FAQ</a> ·
+<a href="https://bishoplogic.com">BishopLogic</a>
+</p>
+
+<p align="center"><img src="assets/demo.svg" alt="Demo: /loop-goal runs two rounds until the tests pass, blocks an injected instruction, seals the run, and /loop-verify confirms it" width="100%"></p>
 
 ## Why
 
@@ -25,6 +42,10 @@ Bishop Loop answers each one inside the loop itself.
 | Where do secrets go? | Secrets are referred to by name and read by programs at run time, never pasted into prompts. The log masks keys, tokens and emails automatically. |
 | What may it touch? | Permissions are set at the start (tools, folders, sites, rounds). Anything beyond them stops the loop and asks you. |
 | What did it do? | Every step goes into a hash-chained log sealed with an Ed25519 signature. `verify` fails if any step was changed, removed or added afterwards. |
+
+## How it works
+
+<p align="center"><img src="assets/how-it-works.svg" alt="You set the goal, checks and permissions. Each round plans, acts, checks and decides. Every step is hash-chained and sealed with Ed25519." width="100%"></p>
 
 ## Install
 
